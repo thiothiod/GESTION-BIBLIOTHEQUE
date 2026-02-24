@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const pret_controller_1 = require("../controllers/pret.controller");
+const validate_middleware_1 = require("../../../middlewares/validate.middleware");
+const pret_schema_1 = require("../validators/pret.schema");
+const auth_middleware_1 = require("../../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+const controller = new pret_controller_1.PretController();
+router.get("/", (req, res) => controller.getAll(req, res));
+router.get("/adherent/:idAdherent", (req, res) => controller.getByAdherent(req, res));
+router.post("/", auth_middleware_1.protect, (0, validate_middleware_1.validate)(pret_schema_1.createPretSchema), (req, res) => controller.createPret(req, res));
+router.patch("/retour/:id", (req, res) => controller.retourPret(req, res));
+router.get("/retards", (req, res) => controller.getRetards(req, res));
+exports.default = router;

@@ -1,0 +1,321 @@
+openapi: 3.0.3
+info:
+  title: API Bibliothèque IIBS
+  description: API de gestion des adhérents, ouvrages, exemplaires et prêts
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/api
+    description: Serveur local
+
+paths:
+  # ---------------- ADHERENTS ----------------
+  /adherents:
+    get:
+      summary: Lister tous les adhérents
+      responses:
+        '200':
+          description: Liste des adhérents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Adherent'
+    post:
+      summary: Créer un nouvel adhérent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdherentCreate'
+      responses:
+        '201':
+          description: Adhérent créé avec succès
+        '400':
+          description: Erreur de validation
+
+  /adherents/{id}:
+    get:
+      summary: Lister un adhérent par ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Détails de l'adhérent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Adherent'
+        '404':
+          description: Adhérent non trouvé
+
+  # ---------------- OUVRAGES ----------------
+  /ouvrages:
+    get:
+      summary: Lister tous les ouvrages
+      responses:
+        '200':
+          description: Liste des ouvrages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ouvrage'
+    post:
+      summary: Créer un nouvel ouvrage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OuvrageCreate'
+      responses:
+        '201':
+          description: Ouvrage créé
+        '400':
+          description: Erreur de validation
+
+  /ouvrages/{id}:
+    get:
+      summary: Obtenir un ouvrage par ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Détails de l'ouvrage
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ouvrage'
+        '404':
+          description: Ouvrage non trouvé
+
+  # ---------------- EXEMPLAIRES ----------------
+  /exemplaires:
+    get:
+      summary: Lister tous les exemplaires
+      responses:
+        '200':
+          description: Liste des exemplaires
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Exemplaire'
+    post:
+      summary: Créer un exemplaire
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExemplaireCreate'
+      responses:
+        '201':
+          description: Exemplaire créé
+        '400':
+          description: Erreur de validation
+
+  # ---------------- PRETS ----------------
+  /prets:
+    get:
+      summary: Lister tous les prêts
+      responses:
+        '200':
+          description: Liste des prêts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pret'
+    post:
+      summary: Créer un prêt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PretCreate'
+      responses:
+        '201':
+          description: Prêt créé
+        '400':
+          description: Erreur (adhérent déjà en prêt ou validation)
+
+  /prets/retour/{id}:
+    post:
+      summary: Retourner un prêt
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Prêt retourné
+        '400':
+          description: Erreur de retour
+
+  /prets/retardés:
+    get:
+      summary: Lister les prêts en retard
+      responses:
+        '200':
+          description: Liste des prêts en retard
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pret'
+
+  # ---------------- AUTHENTIFICATION ----------------
+  /auth/register:
+    post:
+      summary: Créer un utilisateur
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRegister'
+      responses:
+        '201':
+          description: Utilisateur créé
+        '400':
+          description: Erreur de validation
+
+  /auth/connexion:
+    post:
+      summary: Authentifier un utilisateur
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthLogin'
+      responses:
+        '200':
+          description: Authentification réussie avec JWT
+        '401':
+          description: Email ou mot de passe incorrect
+
+components:
+  schemas:
+    Adherent:
+      type: object
+      properties:
+        id:
+          type: integer
+        nom:
+          type: string
+        prenom:
+          type: string
+        email:
+          type: string
+    AdherentCreate:
+      type: object
+      required: [nom, prenom, email, motDePasse]
+      properties:
+        nom:
+          type: string
+        prenom:
+          type: string
+        email:
+          type: string
+        motDePasse:
+          type: string
+
+    Ouvrage:
+      type: object
+      properties:
+        id:
+          type: integer
+        titre:
+          type: string
+        auteur:
+          type: string
+        dateEdition:
+          type: string
+    OuvrageCreate:
+      type: object
+      required: [titre, auteur, dateEdition]
+      properties:
+        titre:
+          type: string
+        auteur:
+          type: string
+        dateEdition:
+          type: string
+
+    Exemplaire:
+      type: object
+      properties:
+        id:
+          type: integer
+        statut:
+          type: string
+        dateEnregistrement:
+          type: string
+        ouvrageId:
+          type: integer
+    ExemplaireCreate:
+      type: object
+      required: [ouvrageId]
+      properties:
+        ouvrageId:
+          type: integer
+
+    Pret:
+      type: object
+      properties:
+        id:
+          type: integer
+        adherentId:
+          type: integer
+        exemplaireId:
+          type: integer
+        datePret:
+          type: string
+        dateRetourPrevue:
+          type: string
+        dateRetourReelle:
+          type: string
+    PretCreate:
+      type: object
+      required: [adherentId, exemplaireId]
+      properties:
+        adherentId:
+          type: integer
+        exemplaireId:
+          type: integer
+
+    AuthRegister:
+      type: object
+      required: [email, motDePasse]
+      properties:
+        email:
+          type: string
+        motDePasse:
+          type: string
+    AuthLogin:
+      type: object
+      required: [email, motDePasse]
+      properties:
+        email:
+          type: string
+        motDePasse:
+          type: string

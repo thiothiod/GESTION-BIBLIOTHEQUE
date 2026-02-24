@@ -1,0 +1,44 @@
+############################################
+### 🔹 1️⃣ Lister tous les prêts
+GET http://localhost:3000/api/prets
+############################################
+
+
+############################################
+### 🔹 2️⃣ Lister les prêts d’un adhérent (id = 1)
+GET http://localhost:3000/api/prets/adherent/1
+
+############################################
+
+
+############################################
+### 🔹 3️⃣ Créer un nouveau prêt
+POST http://localhost:3000/api/prets
+Content-Type: application/json
+
+{
+  "idAdherent": 1,
+  "idOuvrage": 1
+}
+############################################
+
+
+############################################
+### 🔹 4️⃣ Retourner un prêt (idPret = 1)
+PATCH http://localhost:3000/api/prets/retour/1
+############################################
+
+
+############################################
+### 🔹 5️⃣ Lister les prêts en retard
+GET http://localhost:3000/api/prets/retards
+############################################
+
+### Créer un prêt pour un adhérent sans prêt
+POST http://localhost:5000/prets
+Content-Type: application/json
+
+{
+  "idAdherent": 2,
+  "idOuvrage": 3
+}

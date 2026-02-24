@@ -1,0 +1,24 @@
+### Lister tous les adhérents (si route test existe)
+GET http://localhost:3000/api/adherents
+
+###
+
+### Lister un adhérent par ID
+GET http://localhost:3000/api/adherents/1
+Accept: application/json
+
+###
+
+### Ajouter un adhérent
+POST http://localhost:3000/api/adherents
+Content-Type: application/json
+
+{
+  "nom": "Fall",
+  "prenom": "Awa",
+  "email": "awa@test.com",
+  "motDePasse": "123456"
+}
+
+###
+

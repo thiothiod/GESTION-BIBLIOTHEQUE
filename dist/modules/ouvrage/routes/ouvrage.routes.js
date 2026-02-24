@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const ouvrage_controller_1 = require("../controllers/ouvrage.controller");
+const router = (0, express_1.Router)();
+const controller = new ouvrage_controller_1.OuvrageController();
+router.get("/", (req, res) => controller.getAll(req, res));
+router.get("/:id", (req, res) => controller.getById(req, res));
+router.post("/", (req, res) => controller.create(req, res));
+exports.default = router;
