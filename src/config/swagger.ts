@@ -3,9 +3,9 @@ import yaml from "js-yaml";
 import swaggerUi from "swagger-ui-express";
 import { Express } from "express";
 
-const baseUrl = process.env.BASE_URL || "http://localhost:3000/api";
 const env = process.env.NODE_ENV || "development";
-
+const baseUrl =
+  process.env.BASE_URL || `https://${process.env.RENDER_EXTERNAL_HOSTNAME}/api`;
 const options = {
   definition: {
     openapi: "3.0.0",
